@@ -162,7 +162,6 @@ h1, h2, h3, p, ul, figure {
   background: rgba(21, 19, 15, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   transition: min-height 0.3s var(--ease), background-color 0.3s;
 }
 .is-scrolled .site-nav { min-height: 64px; background: rgba(21, 19, 15, 0.92); }
@@ -761,3 +760,6 @@ button.btn { font-family: inherit; background: none; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .hero-tag-caret { animation: none; }
 }
+
+/* The nav bar has no box-shadow on purpose: a blurred shadow is cut off in a straight line where its blur
+   ends, leaving a faint rectangle about 44px below the bar. The brass edge already separates it from the page. */
