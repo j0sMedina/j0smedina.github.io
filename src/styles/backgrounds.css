@@ -72,7 +72,14 @@
     linear-gradient(112deg, transparent 46%, rgba(212, 169, 92, 0.07) 52%, transparent 58%),
     linear-gradient(112deg, transparent 58%, rgba(212, 169, 92, 0.04) 61%, transparent 64%);
 }
-.vignette { box-shadow: inset 0 0 220px 60px rgba(0, 0, 0, 0.65); }
+/* The dark edge vignette. A long, faint box-shadow is drawn in 8 bits, so each brightness level starts at a
+   perfectly straight line: nested rectangles, one of them visible as a faint "square". The background below is
+   black with a random 0-5% alpha per pixel (dither.png): it adds about one level of fine noise to the layer, so the
+   rounding no longer lands on a straight line and the contours dissolve into grain. */
+.vignette {
+  background: url('../assets/textures/dither.png') 0 0 / 128px 128px repeat;
+  box-shadow: inset 0 0 220px 60px rgba(0, 0, 0, 0.65);
+}
 
 .edge-glow {
   position: absolute;
