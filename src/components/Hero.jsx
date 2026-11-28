@@ -14,6 +14,9 @@ import { GITHUB, LINKEDIN } from '../data/links.js'
 import { useEmailCopy } from '../hooks/useEmailCopy.js'
 
 const emblemSrc = `${import.meta.env.BASE_URL}assets/brand/emblem-gold.png`
+// A url() inside a CSS custom property is resolved against the stylesheet that uses it (/assets/…),
+// not against the page, so with a relative base it must be made absolute first.
+const emblemMaskUrl = new URL(emblemSrc, document.baseURI).href
 
 // Staged entrance on the hero itself (no loading screen), about 1.7s end to end:
 // light → emblem → title → label → lead → buttons.
@@ -135,7 +138,7 @@ export default function Hero() {
             transition={{ duration: 1.2, delay: 0.4, ease: EASE }}
           >
             <img src={emblemSrc} alt={t.hero.emblemAlt} width="311" height="400" fetchPriority="high" />
-            {level > 0 && !reduce && <span className="emblem-sheen" aria-hidden="true" style={{ '--emblem': `url(${emblemSrc})` }} />}
+            {level > 0 && !reduce && <span className="emblem-sheen" aria-hidden="true" style={{ '--emblem': `url(${emblemMaskUrl})` }} />}
           </motion.div>
         </motion.div>
       </div>
