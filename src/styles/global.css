@@ -505,7 +505,10 @@ h1, h2, h3, p, ul, figure {
   .about, .services { padding: 96px 0; }
   .about-label { flex-basis: auto; }
   .about-line { height: 48px; }
-  .project, .project.is-reversed { flex-direction: column; align-items: stretch; }
+  .project, .project.is-reversed { flex-direction: column; align-items: stretch; gap: 28px; }
+  /* In a column the desktop flex-basis (520px / 360px) would become a minimum HEIGHT and leave
+     hundreds of empty pixels between the photos and the text; let both size to their content. */
+  .project-visual, .project-copy { flex: none; }
   .project-visual { order: -1; }
   .project-divider { margin: 88px 0; }
   .shot:hover { transform: none; }
