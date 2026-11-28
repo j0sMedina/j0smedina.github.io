@@ -1,0 +1,25 @@
+/* Entrance and scroll animations live in Framer Motion (Hero.jsx, Reveal.jsx).
+   This file only holds the reduced-motion override for CSS transitions. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .btn:hover,
+  .shot:hover { transform: none; }
+}
+
+/* Slow ambient drift of the light beams, only while the section is on screen and only
+   when motion is allowed. Hidden on phones (see backgrounds.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .is-ambient .hero-beams { animation: beams-drift 32s ease-in-out infinite alternate; }
+}
+@keyframes beams-drift {
+  from { transform: translate3d(-2.5%, 0, 0); }
+  to { transform: translate3d(2.5%, 0, 0); }
+}
+
