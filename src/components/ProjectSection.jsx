@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useId, useState } from 'react'
 import { useLanguage, useLocalized } from '../hooks/useLanguage.jsx'
 import { projects, statusLabels } from '../data/projects.js'
 import { TextureLayer } from './Textures.jsx'
@@ -10,8 +10,12 @@ import RainAtmosphere from './RainAtmosphere.jsx'
 function Project({ project, reversed }) {
   const { t } = useLanguage()
   const l = useLocalized()
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+  const study = project.caseStudy
   return (
-    <article className={`project${reversed ? ' is-reversed' : ''}`} aria-labelledby={`${project.id}-title`}>
+    <article className="project" aria-labelledby={`${project.id}-title`}>
+      <div className={`project-main${reversed ? ' is-reversed' : ''}`}>
       <div className="project-copy">
         <RevealLine className="project-rule" />
         <Reveal className="project-meta">
@@ -30,15 +34,50 @@ function Project({ project, reversed }) {
           ))}
         </Reveal>
         <Reveal as="p" delay={0.38} className="mono-stack">{project.stack.join(' · ')}</Reveal>
-        {project.url && (
-          <Reveal delay={0.44}>
-            <a className="link-underline project-link" href={project.url} target="_blank" rel="noopener">
-              {t.projects.visit} →
-            </a>
+        {(study || project.url) && (
+          <Reveal delay={0.44} className="project-actions">
+            {study && (
+              <button
+                type="button"
+                className="link-underline project-link case-toggle"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpen((v) => !v)}
+              >
+                {open ? t.projects.caseClose : t.projects.caseOpen}
+                <span className="case-toggle-mark" aria-hidden="true" />
+              </button>
+            )}
+            {project.url && (
+              <a className="link-underline project-link" href={project.url} target="_blank" rel="noopener">
+                {t.projects.visit} →
+              </a>
+            )}
           </Reveal>
         )}
       </div>
       <ProjectVisual screenshots={project.screenshots} />
+      </div>
+    {study && (
+      <div className={`case-panel${open ? ' is-open' : ''}`} id={panelId} inert={!open}>
+        <div className="case-panel-inner">
+          <div className="case-body">
+            <p className="label label-small">{t.projects.decisions}</p>
+            <ul className="case-decisions">
+              {study.decisions.map((d) => (
+                <li key={l(d.title)}>
+                  <h4 className="case-decision-title">{l(d.title)}</h4>
+                  <p>{l(d.text)}</p>
+                </li>
+              ))}
+            </ul>
+            {study.stackNote && <p className="case-note">{l(study.stackNote)}</p>}
+            <p className="label label-small">{t.projects.result}</p>
+            <p className="case-result">{l(study.result)}</p>
+          </div>
+        </div>
+      </div>
+    )}
     </article>
   )
 }

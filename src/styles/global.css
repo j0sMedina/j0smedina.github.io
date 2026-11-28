@@ -332,13 +332,13 @@ h1, h2, h3, p, ul, figure {
   gap: 20px;
   margin-bottom: 90px;
 }
-.project {
+.project-main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 56px 64px;
 }
-.project.is-reversed { flex-direction: row-reverse; }
+.project-main.is-reversed { flex-direction: row-reverse; }
 .project-copy { flex: 1 1 360px; min-width: 0; }
 .project-meta {
   display: flex;
@@ -364,6 +364,57 @@ h1, h2, h3, p, ul, figure {
 .project-features { color: var(--sand); padding-left: 18px; margin-bottom: 28px; }
 .project-copy .mono-stack { margin-bottom: 30px; }
 .project-link { font-weight: 600; font-size: 15px; }
+
+/* ---------- case study (expands in place under the card) ---------- */
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+.case-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+.case-toggle:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+/* a plus that turns into a minus: two strokes, the vertical one folds away */
+.case-toggle-mark { position: relative; width: 12px; height: 12px; flex: none; }
+.case-toggle-mark::before,
+.case-toggle-mark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease);
+}
+.case-toggle-mark::after { transform: rotate(90deg); }
+.case-toggle[aria-expanded='true'] .case-toggle-mark::after { transform: rotate(0deg); }
+
+.case-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.55s var(--ease), opacity 0.4s var(--ease);
+}
+.case-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
+.case-panel-inner { overflow: hidden; min-height: 0; }
+.case-body { margin-top: 48px; padding: 30px 0 4px; border-top: 1px solid rgba(184, 138, 59, 0.35); }
+.case-decisions { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 64px; }
+@media (max-width: 899px) { .case-decisions { grid-template-columns: 1fr; gap: 24px; } }
+.case-decision-title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white-warm);
+  margin-bottom: 6px;
+}
+.case-decisions p, .case-result { color: var(--sand); max-width: 66ch; }
+.case-note { font-family: var(--font-mono); font-size: 12.5px; color: var(--gray-warm); max-width: 66ch; margin-bottom: 30px; }
 
 .project-visual {
   flex: 1.5 1 520px;
@@ -505,7 +556,7 @@ h1, h2, h3, p, ul, figure {
   .about, .services { padding: 96px 0; }
   .about-label { flex-basis: auto; }
   .about-line { height: 48px; }
-  .project, .project.is-reversed { flex-direction: column; align-items: stretch; gap: 28px; }
+  .project-main, .project-main.is-reversed { flex-direction: column; align-items: stretch; gap: 28px; }
   /* In a column the desktop flex-basis (520px / 360px) would become a minimum HEIGHT and leave
      hundreds of empty pixels between the photos and the text; let both size to their content. */
   .project-visual, .project-copy { flex: none; }

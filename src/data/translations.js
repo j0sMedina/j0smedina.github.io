@@ -21,6 +21,10 @@ export const translations = {
       context: 'Contexto',
       solution: 'Solución',
       visit: 'Ver sitio',
+      caseOpen: 'Ver caso completo',
+      caseClose: 'Ocultar caso',
+      decisions: 'Decisiones y porqué',
+      result: 'Resultado',
       screenshotPending: 'Captura pendiente',
     },
     services: {
@@ -82,6 +86,10 @@ export const translations = {
       context: 'Context',
       solution: 'Solution',
       visit: 'Visit site',
+      caseOpen: 'View full case',
+      caseClose: 'Hide case',
+      decisions: 'Decisions and why',
+      result: 'Result',
       screenshotPending: 'Screenshot pending',
     },
     services: {
