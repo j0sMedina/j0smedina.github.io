@@ -21,6 +21,7 @@
   opacity: 0.075;
   pointer-events: none;
   z-index: 20;
+  background: url('../assets/textures/grain.webp') 0 0 / 256px 256px repeat;
 }
 
 .texture-layer {
@@ -31,10 +32,17 @@
   z-index: -1;
   pointer-events: none;
 }
-.texture-stone { opacity: 0.28; mix-blend-mode: soft-light; }
+.texture-stone {
+  background: url('../assets/textures/stone.webp') center / cover no-repeat;
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+}
 .texture-stone.strong { opacity: 0.32; }
 .texture-stone.soft { opacity: 0.16; }
-.texture-paper { opacity: 0.16; }
+.texture-paper {
+  background: url('../assets/textures/paper.webp') 0 0 / 768px 768px repeat;
+  opacity: 0.16;
+}
 
 .hero-light,
 .hero-curves,
