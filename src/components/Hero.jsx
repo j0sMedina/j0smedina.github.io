@@ -35,8 +35,8 @@ export default function Hero() {
   const inView = useInView(ref)
   const { openContact } = useContactDialog()
   const { weather, rainOn, toggleRain, level } = useWeather()
-  // one switch for every weather effect (rain and wind); it only shows when there is something to switch
-  const canFx = !!weather && (weather.level > 0 || (weather.wind ?? 0) > 0) && !reduce
+  // one switch for every weather effect (rain and wind); always visible, so it doesn't pop in or vanish with the weather
+  const canFx = !reduce
 
   // Scroll parallax: the emblem drifts up a little, the curves lag behind. Transform only.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -99,7 +99,7 @@ export default function Hero() {
             </button>
             {canFx && (
               <button type="button" className="icon-btn" aria-pressed={rainOn} aria-label={rainOn ? t.weather.fxOn : t.weather.fxOff} title={rainOn ? t.weather.fxOn : t.weather.fxOff} onClick={toggleRain}>
-                {weather.level > 0 ? <DropIcon /> : <WindIcon />}
+                {!weather?.level && (weather?.wind ?? 0) > 0 ? <WindIcon /> : <DropIcon />}
               </button>
             )}
             <span className="hero-place">
