@@ -1,0 +1,60 @@
+/* Time-of-day light (see SkyLight.jsx). html[data-light] is "day" or "night", by the clock in Sarapiquí.
+   The colour of the section lights is registered as numbers so it can fade between the two instead of snapping:
+     --g*  the main glow (gold by day, silver-blue moonlight by night)
+     --l*  the lighter highlight (hero beams)
+     --lit how strong the lights are (brighter by day) */
+@property --gr { syntax: '<number>'; inherits: true; initial-value: 184; }
+@property --gg { syntax: '<number>'; inherits: true; initial-value: 138; }
+@property --gb { syntax: '<number>'; inherits: true; initial-value: 59; }
+@property --lr { syntax: '<number>'; inherits: true; initial-value: 212; }
+@property --lg { syntax: '<number>'; inherits: true; initial-value: 169; }
+@property --lb { syntax: '<number>'; inherits: true; initial-value: 92; }
+@property --lit { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+html {
+  --gr: 184; --gg: 138; --gb: 59;
+  --lr: 212; --lg: 169; --lb: 92;
+  --lit: 1;
+  transition: --gr 3s ease, --gg 3s ease, --gb 3s ease, --lr 3s ease, --lg 3s ease, --lb 3s ease, --lit 3s ease;
+}
+html[data-light='day'] { --lit: 1.7; }
+html[data-light='night'] {
+  --gr: 140; --gg: 170; --gb: 224;
+  --lr: 196; --lg: 211; --lb: 242;
+  --lit: 1.15;
+}
+
+/* A fixed veil over the whole page (light sections included), below the grain, rain and nav.
+   Only opacity changes, so the switch is a cheap cross-fade. */
+.sky-light {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.sky-day,
+.sky-night {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+/* Day: sunlight from the upper right, warm and clear. */
+.sky-day {
+  background:
+    radial-gradient(ellipse 70% 55% at 85% -5%, rgba(255, 224, 150, 0.2), transparent 70%),
+    linear-gradient(180deg, rgba(255, 236, 190, 0.06), transparent 60%);
+}
+/* Night: a cool blue tint, and a pale moon glow in the same corner. */
+.sky-night {
+  background:
+    radial-gradient(ellipse 45% 38% at 84% 2%, rgba(205, 222, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(28, 44, 86, 0.2), rgba(14, 24, 52, 0.26));
+}
+html[data-light='day'] .sky-day,
+html[data-light='night'] .sky-night { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition: none; }
+  .sky-day, .sky-night { transition: none; }
+}

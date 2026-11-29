@@ -50,11 +50,12 @@ function windLevel(speed = 0, gusts = 0) {
 
 // For testing the effects without waiting for the weather: ?clima=despejado | llovizna | lluvia | aguacero
 // and, on top of any of them (or alone), ?viento=1 | 2 | 3
+// (the temperatures are made-up values, only so the hero line looks complete while testing)
 const OVERRIDES = {
-  despejado: { kind: 'clear', level: 0 },
-  llovizna: { kind: 'drizzle', level: 1 },
-  lluvia: { kind: 'rain', level: 2 },
-  aguacero: { kind: 'showers', level: 3 },
+  despejado: { kind: 'clear', level: 0, temp: 29 },
+  llovizna: { kind: 'drizzle', level: 1, temp: 24 },
+  lluvia: { kind: 'rain', level: 2, temp: 23 },
+  aguacero: { kind: 'showers', level: 3, temp: 22 },
 }
 
 const WeatherContext = createContext({ weather: null, rainOn: true, toggleRain: () => {}, level: 0, wind: 0 })
@@ -64,7 +65,7 @@ function readKnownWeather() {
   const q = new URLSearchParams(window.location.search)
   const forced = OVERRIDES[q.get('clima')]
   const forcedWind = Math.min(3, Math.max(0, parseInt(q.get('viento') ?? '', 10) || 0))
-  if (forced || forcedWind) return { ...(forced ?? { kind: 'clear', level: 0 }), wind: forcedWind, temp: null }
+  if (forced || forcedWind) return { ...(forced ?? { kind: 'clear', level: 0, temp: 27 }), wind: forcedWind }
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null')
     if (cached && Date.now() - cached.t < TTL) return cached.data

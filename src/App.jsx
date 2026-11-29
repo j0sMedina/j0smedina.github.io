@@ -4,6 +4,7 @@ import { WeatherProvider } from './hooks/useWeather.jsx'
 import RainLayer from './components/RainLayer.jsx'
 import WindLayer from './components/WindLayer.jsx'
 import Textures from './components/Textures.jsx'
+import SkyLight from './components/SkyLight.jsx'
 import Header from './components/Header.jsx'
 import SkipLink from './components/SkipLink.jsx'
 import Hero from './components/Hero.jsx'
@@ -23,6 +24,7 @@ export default function App() {
         <PrivacyDialogProvider>
         <ContactDialogProvider>
         <Textures />
+        <SkyLight />
         <RainLayer />
         <WindLayer />
         <SkipLink />
