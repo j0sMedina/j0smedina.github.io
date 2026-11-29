@@ -9,6 +9,7 @@ import CvButton from './CvButton.jsx'
 import RainAtmosphere from './RainAtmosphere.jsx'
 import { GithubIcon, LinkedinIcon, MailIcon, PinIcon, DropIcon, WindIcon } from './Icons.jsx'
 import { useWeather } from '../hooks/useWeather.jsx'
+import { useSarapiquiTime } from '../hooks/useSarapiquiTime.js'
 import { GITHUB, LINKEDIN } from '../data/links.js'
 import { useContactDialog } from './ContactDialog.jsx'
 
@@ -35,6 +36,7 @@ export default function Hero() {
   const inView = useInView(ref)
   const { openContact } = useContactDialog()
   const { weather, rainOn, toggleRain, level } = useWeather()
+  const time = useSarapiquiTime()
   // one switch for every weather effect (rain and wind); always visible, so it doesn't pop in or vanish with the weather
   const canFx = !reduce
 
@@ -105,12 +107,16 @@ export default function Hero() {
             <span className="hero-place">
               <PinIcon />
               {t.footer.place}
-              {weather && (
+              <span className="hero-weather">
+                {' · '}
+                <time>{time}</time>
+              </span>
+              {/* just the sky in one word, and only when there is something to say: the rain and the wind are
+                  already drawn, so degrees and "windy" would repeat what the page shows */}
+              {weather && weather.kind !== 'clear' && (
                 <span className="hero-weather">
                   {' · '}
-                  {weather.temp != null && `${weather.temp}° · `}
                   {t.weather[weather.kind]}
-                  {(weather.wind ?? 0) > 0 && ` · ${t.weather.windy}`}
                 </span>
               )}
             </span>
