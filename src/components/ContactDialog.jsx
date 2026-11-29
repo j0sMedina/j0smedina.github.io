@@ -57,7 +57,7 @@ function ContactDialog({ open, onClose }) {
   async function onSubmit(e) {
     e.preventDefault()
     const form = new FormData(e.currentTarget)
-    if (form.get('botcheck')) return // a bot filled the hidden field
+    if (form.get('botcheck') || form.get('website')) return // a bot filled a hidden field
     const name = String(form.get('name')).trim()
     const email = String(form.get('email')).trim()
     const message = String(form.get('message')).trim()
@@ -75,6 +75,7 @@ function ContactDialog({ open, onClose }) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
+          botcheck: Boolean(form.get('botcheck')), // lets Web3Forms filter server-side too
           subject: f.subject,
           from_name: name,
           name,
@@ -128,6 +129,7 @@ function ContactDialog({ open, onClose }) {
             </label>
             {/* honeypot: people never see or fill this one */}
             <input className="cd-hp" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <input className="cd-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
             {status === 'error' && (
               <p className="cd-error" role="alert">{f.error}</p>
