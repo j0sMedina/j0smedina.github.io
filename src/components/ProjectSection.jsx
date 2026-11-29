@@ -25,9 +25,7 @@ function Project({ project, reversed }) {
         <RevealTitle as="h3" delay={0.08} id={`${project.id}-title`} className="project-title">
           {project.name}
         </RevealTitle>
-        <Reveal as="p" delay={0.16} className="label label-small">{t.projects.context}</Reveal>
         <Reveal as="p" delay={0.2} className="project-context">{l(project.context)}</Reveal>
-        <Reveal as="p" delay={0.26} className="label label-small">{t.projects.solution}</Reveal>
         <Reveal as="ul" delay={0.3} className="project-features">
           {l(project.features).map((f) => (
             <li key={f}>{f}</li>
@@ -62,17 +60,17 @@ function Project({ project, reversed }) {
       <div className={`case-panel${open ? ' is-open' : ''}`} id={panelId} inert={!open}>
         <div className="case-panel-inner">
           <div className="case-body">
-            <p className="label label-small">{t.projects.decisions}</p>
+            <h4 className="case-heading">{t.projects.decisions}</h4>
             <ul className="case-decisions">
               {study.decisions.map((d) => (
                 <li key={l(d.title)}>
-                  <h4 className="case-decision-title">{l(d.title)}</h4>
+                  <h5 className="case-decision-title">{l(d.title)}</h5>
                   <p>{l(d.text)}</p>
                 </li>
               ))}
             </ul>
             {study.stackNote && <p className="case-note">{l(study.stackNote)}</p>}
-            <p className="label label-small">{t.projects.result}</p>
+            <h4 className="case-heading">{t.projects.result}</h4>
             <p className="case-result">{l(study.result)}</p>
           </div>
         </div>
@@ -93,7 +91,6 @@ export default function ProjectSection() {
       <div className="container">
         <div className="section-head">
           <RevealTitle as="h2" className="section-title">{t.projects.title}</RevealTitle>
-          <Reveal as="p" className="label label-muted">{t.projects.kicker}</Reveal>
         </div>
         {projects.map((p, i) => (
           <Fragment key={p.id}>

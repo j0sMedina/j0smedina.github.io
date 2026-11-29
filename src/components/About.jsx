@@ -6,7 +6,7 @@ import RainAtmosphere from './RainAtmosphere.jsx'
 export default function About() {
   const { t } = useLanguage()
   return (
-    <section id="sobre" className="about surface-mid">
+    <section id="sobre" className="about surface-mid" aria-label={t.about.label}>
       <div className="about-light" aria-hidden="true" />
       <div className="tech-grid" aria-hidden="true" />
       <RainAtmosphere />
@@ -14,12 +14,14 @@ export default function About() {
       <div className="container about-grid">
         <div className="about-label">
           <RevealLine vertical className="about-line" />
-          <Reveal as="p" className="label">{t.about.label}</Reveal>
         </div>
-        <Reveal as="p" kind="title" className="about-text">
-          {t.about.text}
-          <em>{t.about.highlight}</em>
-        </Reveal>
+        <div className="about-main">
+          <Reveal as="p" kind="title" className="about-text">
+            {t.about.text}
+            <em>{t.about.highlight}</em>
+          </Reveal>
+          <Reveal as="p" delay={0.15} className="about-extra">{t.about.extra}</Reveal>
+        </div>
       </div>
     </section>
   )

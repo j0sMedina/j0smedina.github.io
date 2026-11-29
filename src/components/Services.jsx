@@ -14,7 +14,6 @@ export default function Services() {
       <Foliage variant="b" ivory height={460} strength={0.24} tilt={4} phase={2} hideOnMobile pos={{ left: -50, bottom: -40 }} />
       <div className="container services-grid">
         <div className="services-intro">
-          <Reveal as="p" className="label label-deep">{t.services.label}</Reveal>
           <RevealTitle as="h2" className="section-title">{t.services.title}</RevealTitle>
           <Reveal as="p" className="services-lead">{t.services.lead}</Reveal>
         </div>

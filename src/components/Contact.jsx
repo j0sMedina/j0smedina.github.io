@@ -68,7 +68,6 @@ export default function Contact() {
         </Reveal>
         <Reveal className="cv-block" delay={0.1}>
           <div className="cv-copy">
-            <p className="label label-small">{t.contact.cvLabel}</p>
             <p className="cv-text">{t.contact.cvText}</p>
           </div>
           <div className="cv-pending">

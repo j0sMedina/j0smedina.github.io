@@ -6,7 +6,6 @@ import { EASE } from './Reveal.jsx'
 import Foliage from './Foliage.jsx'
 import Magnetic from './Magnetic.jsx'
 import CvButton from './CvButton.jsx'
-import TypedTag from './TypedTag.jsx'
 import RainAtmosphere from './RainAtmosphere.jsx'
 import { GithubIcon, LinkedinIcon, MailIcon, CheckIcon, PinIcon, DropIcon, WindIcon } from './Icons.jsx'
 import { useWeather } from '../hooks/useWeather.jsx'
@@ -19,7 +18,7 @@ const emblemSrc = `${import.meta.env.BASE_URL}assets/brand/emblem-gold.png`
 const emblemMaskUrl = new URL(emblemSrc, document.baseURI).href
 
 // Staged entrance on the hero itself (no loading screen), about 1.7s end to end:
-// light → emblem → title → label → lead → buttons.
+// light → emblem → title → role → lead → buttons.
 const enter = (reduce, delay, y = 16, duration = 0.5) =>
   reduce
     ? { initial: false }
@@ -72,7 +71,6 @@ export default function Hero() {
 
       <div className="container hero-grid">
         <div className="hero-copy">
-          <motion.p className="label" {...enter(reduce, 0.75)}>{t.hero.eyebrow}</motion.p>
           <h1 className="hero-title mask-title">
             <motion.span
               className="mask-inner"
@@ -83,9 +81,7 @@ export default function Hero() {
               J0sMedina
             </motion.span>
           </h1>
-          <motion.div {...enter(reduce, 0.85)}>
-            <TypedTag />
-          </motion.div>
+          <motion.p className="hero-role" {...enter(reduce, 0.85)}>{t.hero.role}</motion.p>
           <motion.p className="hero-lead" {...enter(reduce, 0.95)}>{t.hero.lead}</motion.p>
           <motion.div className="button-row" {...enter(reduce, 1.1, 16, 0.45)}>
             <Magnetic className="btn btn-solid" href="#proyectos">{t.hero.primary}</Magnetic>
