@@ -48,8 +48,8 @@ html[data-light='night'] {
 /* Night: a cool blue tint, and a pale moon glow in the same corner. */
 .sky-night {
   background:
-    radial-gradient(ellipse 45% 38% at 84% 2%, rgba(205, 222, 255, 0.16), transparent 70%),
-    linear-gradient(180deg, rgba(28, 44, 86, 0.2), rgba(14, 24, 52, 0.26));
+    radial-gradient(ellipse 50% 42% at 84% 2%, rgba(205, 222, 255, 0.2), transparent 70%),
+    linear-gradient(180deg, rgba(34, 66, 150, 0.2), rgba(16, 36, 96, 0.24));
 }
 html[data-light='day'] .sky-day,
 html[data-light='night'] .sky-night { opacity: 1; }
