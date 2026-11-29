@@ -10,7 +10,7 @@ import Footer from './Footer.jsx'
 import CvButton from './CvButton.jsx'
 import { cv } from '../data/cv.js'
 import { GITHUB, LINKEDIN } from '../data/links.js'
-import { useEmailCopy } from '../hooks/useEmailCopy.js'
+import { useContactDialog } from './ContactDialog.jsx'
 import { openWhatsapp } from '../hooks/useWhatsapp.js'
 
 const emblemSrc = `${import.meta.env.BASE_URL}assets/brand/emblem-gold.png`
@@ -20,7 +20,7 @@ export default function Contact() {
   const reduce = useReducedMotion()
   const ref = useRef(null)
   const inView = useInView(ref)
-  const { copied, open: openEmail } = useEmailCopy()
+  const { openContact } = useContactDialog()
 
   // The big emblem behind the message drifts and turns slowly as the section scrolls past.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
@@ -50,7 +50,6 @@ export default function Contact() {
 
       <div className="container">
         <RevealTitle as="h2" className="contact-title">{t.contact.title}</RevealTitle>
-        <Reveal as="p" className="contact-lead" delay={0.15}>{t.contact.lead}</Reveal>
         <Reveal className="button-row" delay={0.3}>
           <Magnetic
             className="btn btn-solid"
@@ -60,8 +59,8 @@ export default function Contact() {
           >
             {t.contact.whatsapp}
           </Magnetic>
-          <Magnetic className="btn btn-outline" href="#contacto" onClick={openEmail} aria-live="polite">
-            {copied ? t.contact.emailCopied : t.contact.email}
+          <Magnetic as="button" type="button" className="btn btn-outline" onClick={openContact} aria-haspopup="dialog">
+            {t.contact.email}
           </Magnetic>
           <Magnetic className="btn btn-outline" href={LINKEDIN} target="_blank" rel="noopener">{t.contact.linkedin}</Magnetic>
           <Magnetic className="btn btn-outline" href={GITHUB} target="_blank" rel="noopener">{t.contact.github}</Magnetic>

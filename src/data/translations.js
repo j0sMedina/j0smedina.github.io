@@ -3,6 +3,7 @@ export const translations = {
   es: {
     nav: { about: 'Sobre mí', projects: 'Proyectos', services: 'Servicios', contact: 'Contacto' },
     langLabel: 'Idioma',
+    skip: 'Saltar al contenido',
     hero: {
       role: 'Desarrollador Web Full Stack Junior',
       lead: 'Construyo sistemas web a la medida, claros y listos para que la gente los use desde el primer día.',
@@ -14,7 +15,6 @@ export const translations = {
       label: 'Sobre mí',
       text: 'Soy Jose Medina, estudiante de Ingeniería en Sistemas en la UNA, Campus Sarapiquí. Trabajo con React, Node.js y PostgreSQL, y me gusta llevar un proyecto ',
       highlight: 'desde la idea hasta que está en producción.',
-      extra: 'Si estamos cerca, prefiero conocer en persona a quien trabajo; he viajado a reuniones que podían ser virtuales solo para presentarme. Si estamos lejos, o en otro país, por videollamada con la cámara encendida.',
     },
     projects: {
       title: 'Proyectos',
@@ -34,9 +34,23 @@ export const translations = {
     },
     contact: {
       title: '¿Tenés algo en mente?',
-      lead: 'Escribime y lo conversamos cara a cara o por videollamada, sin intermediarios.',
       email: 'Correo',
-      emailCopied: 'Correo copiado ✓',
+      form: {
+        title: 'Escribime',
+        name: 'Nombre',
+        email: 'Correo',
+        message: 'Mensaje',
+        send: 'Enviar',
+        sending: 'Enviando…',
+        sent: 'Mensaje enviado. Gracias por escribir, te respondo pronto.',
+        error: 'No se pudo enviar el mensaje. Probá de nuevo o copiá mi correo y escribime directamente.',
+        copyEmail: 'o copiar mi correo',
+        copied: 'Correo copiado ✓',
+        close: 'Cerrar',
+        subject: 'Mensaje desde el portafolio',
+        note: 'Uso tus datos solo para responderte.',
+        noteLink: 'Ver privacidad',
+      },
       cvText: 'Mi experiencia, estudios y herramientas en un solo documento.',
       cvDownload: 'Descargar CV',
       cvSoon: 'Disponible pronto',
@@ -45,6 +59,37 @@ export const translations = {
       whatsapp: 'WhatsApp',
       whatsappLabel: 'WhatsApp, se abre en una pestaña nueva',
       whatsappMessage: 'Hola Jose, vi tu portafolio y quiero conversar sobre un proyecto.',
+    },
+    privacy: {
+      title: 'Privacidad y uso',
+      close: 'Cerrar',
+      updated: 'Última actualización: noviembre de 2026.',
+      sections: [
+        {
+          heading: 'Qué datos recojo',
+          text: 'Solo los que escribas en el formulario de contacto: nombre, correo y mensaje. Los uso únicamente para responderte. No los vendo ni los comparto, y esta página no tiene publicidad.',
+        },
+        {
+          heading: 'Cómo llegan a mí',
+          text: 'El formulario envía el mensaje mediante Web3Forms, un servicio externo, que me lo reenvía por correo. Si prefieres no usarlo, puedes escribirme por WhatsApp o LinkedIn, o copiar mi correo.',
+        },
+        {
+          heading: 'Servicios externos',
+          text: 'Las tipografías se cargan desde Google Fonts y el clima de Sarapiquí desde Open-Meteo. Al hacerlo, esos servicios reciben tu dirección IP, como ocurre en cualquier sitio web. La página está alojada en GitHub Pages.',
+        },
+        {
+          heading: 'Sin cookies ni rastreo',
+          text: 'No uso cookies, analítica ni seguimiento. Tu navegador guarda localmente solo tres cosas: tu idioma, el último clima consultado y si desactivaste los efectos de clima. Sirven únicamente para que la página funcione como esperas.',
+        },
+        {
+          heading: 'Tus datos',
+          text: 'Conservo los mensajes solo el tiempo necesario para atenderte. Si quieres saber qué guardo de ti o que borre tu mensaje, escríbeme y lo hago.',
+        },
+        {
+          heading: 'Uso del contenido',
+          text: 'El diseño, los textos y el código de esta página son de Jose Medina. Los nombres, logos y capturas de los proyectos pertenecen a sus respectivos dueños y se muestran como parte de mi trabajo. Los enlaces externos llevan a sitios que no controlo.',
+        },
+      ],
     },
     weather: {
       clear: 'Despejado',
@@ -59,11 +104,12 @@ export const translations = {
       fxOn: 'Efectos del clima: activados',
       fxOff: 'Efectos del clima: desactivados',
     },
-    footer: { place: 'Sarapiquí, Costa Rica', top: 'Volver arriba' },
+    footer: { place: 'Sarapiquí, Costa Rica', top: 'Volver arriba', privacy: 'Privacidad' },
   },
   en: {
     nav: { about: 'About', projects: 'Work', services: 'Services', contact: 'Contact' },
     langLabel: 'Language',
+    skip: 'Skip to content',
     hero: {
       role: 'Junior Full Stack Web Developer',
       lead: 'I build custom web systems that are clear and ready for people to use from day one.',
@@ -75,7 +121,6 @@ export const translations = {
       label: 'About',
       text: "I'm Jose Medina, a Systems Engineering student at UNA, Sarapiquí Campus. I work with React, Node.js and PostgreSQL, and I like taking a project ",
       highlight: 'from the first idea all the way to production.',
-      extra: "If we're close, I prefer to meet the people I work with in person; I've traveled to meetings that could have been virtual just to introduce myself. If we're far apart, or in another country, a video call with the camera on.",
     },
     projects: {
       title: 'Work',
@@ -95,9 +140,23 @@ export const translations = {
     },
     contact: {
       title: 'Got something in mind?',
-      lead: "Write me and we'll talk it through face to face or on a video call, no middlemen.",
       email: 'Email',
-      emailCopied: 'Email copied ✓',
+      form: {
+        title: 'Write me',
+        name: 'Name',
+        email: 'Email',
+        message: 'Message',
+        send: 'Send',
+        sending: 'Sending…',
+        sent: "Message sent. Thanks for writing, I'll get back to you soon.",
+        error: "The message couldn't be sent. Try again, or copy my email and write to me directly.",
+        copyEmail: 'or copy my email',
+        copied: 'Email copied ✓',
+        close: 'Close',
+        subject: 'Message from the portfolio',
+        note: 'I use your details only to reply to you.',
+        noteLink: 'See privacy',
+      },
       cvText: 'My experience, studies and tools in a single document.',
       cvDownload: 'Download CV',
       cvSoon: 'Coming soon',
@@ -106,6 +165,37 @@ export const translations = {
       whatsapp: 'WhatsApp',
       whatsappLabel: 'WhatsApp, opens in a new tab',
       whatsappMessage: "Hi Jose, I saw your portfolio and I'd like to talk about a project.",
+    },
+    privacy: {
+      title: 'Privacy and use',
+      close: 'Close',
+      updated: 'Last updated: November 2026.',
+      sections: [
+        {
+          heading: 'What data I collect',
+          text: 'Only what you type into the contact form: name, email and message. I use it solely to reply to you. I do not sell or share it, and this site has no ads.',
+        },
+        {
+          heading: 'How it reaches me',
+          text: 'The form sends the message through Web3Forms, an external service, which forwards it to me by email. If you would rather not use it, you can reach me on WhatsApp or LinkedIn, or copy my email.',
+        },
+        {
+          heading: 'External services',
+          text: 'Fonts are loaded from Google Fonts and the Sarapiquí weather from Open-Meteo. When that happens, those services receive your IP address, as on any website. The site is hosted on GitHub Pages.',
+        },
+        {
+          heading: 'No cookies, no tracking',
+          text: 'I use no cookies, analytics or tracking. Your browser stores just three things locally: your language, the last weather lookup and whether you turned the weather effects off. They only make the site work the way you expect.',
+        },
+        {
+          heading: 'Your data',
+          text: 'I keep messages only as long as needed to help you. If you want to know what I hold about you, or want me to delete your message, write to me and I will.',
+        },
+        {
+          heading: 'Use of content',
+          text: 'The design, text and code of this site are Jose Medina\'s. Project names, logos and screenshots belong to their respective owners and are shown as part of my work. External links lead to sites I do not control.',
+        },
+      ],
     },
     weather: {
       clear: 'Clear',
@@ -120,6 +210,6 @@ export const translations = {
       fxOn: 'Weather effects: on',
       fxOff: 'Weather effects: off',
     },
-    footer: { place: 'Sarapiquí, Costa Rica', top: 'Back to top' },
+    footer: { place: 'Sarapiquí, Costa Rica', top: 'Back to top', privacy: 'Privacy' },
   },
 }

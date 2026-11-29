@@ -15,13 +15,10 @@ export default function About() {
         <div className="about-label">
           <RevealLine vertical className="about-line" />
         </div>
-        <div className="about-main">
-          <Reveal as="p" kind="title" className="about-text">
-            {t.about.text}
-            <em>{t.about.highlight}</em>
-          </Reveal>
-          <Reveal as="p" delay={0.15} className="about-extra">{t.about.extra}</Reveal>
-        </div>
+        <Reveal as="p" kind="title" className="about-text">
+          {t.about.text}
+          <em>{t.about.highlight}</em>
+        </Reveal>
       </div>
     </section>
   )

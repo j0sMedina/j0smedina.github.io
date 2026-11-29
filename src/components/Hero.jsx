@@ -7,10 +7,10 @@ import Foliage from './Foliage.jsx'
 import Magnetic from './Magnetic.jsx'
 import CvButton from './CvButton.jsx'
 import RainAtmosphere from './RainAtmosphere.jsx'
-import { GithubIcon, LinkedinIcon, MailIcon, CheckIcon, PinIcon, DropIcon, WindIcon } from './Icons.jsx'
+import { GithubIcon, LinkedinIcon, MailIcon, PinIcon, DropIcon, WindIcon } from './Icons.jsx'
 import { useWeather } from '../hooks/useWeather.jsx'
 import { GITHUB, LINKEDIN } from '../data/links.js'
-import { useEmailCopy } from '../hooks/useEmailCopy.js'
+import { useContactDialog } from './ContactDialog.jsx'
 
 const emblemSrc = `${import.meta.env.BASE_URL}assets/brand/emblem-gold.png`
 // A url() inside a CSS custom property is resolved against the stylesheet that uses it (/assets/…),
@@ -33,7 +33,7 @@ export default function Hero() {
   const reduce = useReducedMotion()
   const ref = useRef(null)
   const inView = useInView(ref)
-  const { copied, open: openEmail } = useEmailCopy()
+  const { openContact } = useContactDialog()
   const { weather, rainOn, toggleRain, level } = useWeather()
   // one switch for every weather effect (rain and wind); it only shows when there is something to switch
   const canFx = !!weather && (weather.level > 0 || (weather.wind ?? 0) > 0) && !reduce
@@ -94,9 +94,9 @@ export default function Hero() {
             <a className="icon-btn" href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn">
               <LinkedinIcon />
             </a>
-            <a className="icon-btn" href="#contacto" onClick={openEmail} aria-label={copied ? t.contact.emailCopied : t.contact.email} aria-live="polite">
-              {copied ? <CheckIcon /> : <MailIcon />}
-            </a>
+            <button type="button" className="icon-btn" onClick={openContact} aria-haspopup="dialog" aria-label={t.contact.email}>
+              <MailIcon />
+            </button>
             {canFx && (
               <button type="button" className="icon-btn" aria-pressed={rainOn} aria-label={rainOn ? t.weather.fxOn : t.weather.fxOff} title={rainOn ? t.weather.fxOn : t.weather.fxOff} onClick={toggleRain}>
                 {weather.level > 0 ? <DropIcon /> : <WindIcon />}

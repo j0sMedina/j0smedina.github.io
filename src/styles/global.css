@@ -54,7 +54,7 @@ h1, h2, h3, p, ul, figure {
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-light);
 }
 .label-muted { color: var(--gray-warm); letter-spacing: 0.18em; }
 
@@ -308,8 +308,9 @@ h1, h2, h3, p, ul, figure {
 }
 .about-label { flex: 0 0 220px; display: flex; gap: 20px; }
 .about-line { width: 1px; height: 140px; background: var(--gold); }
-.about-main { flex: 1 1 560px; min-width: 0; }
 .about-text {
+  flex: 1 1 560px;
+  min-width: 0;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(30px, 3.4vw, 44px);
@@ -317,7 +318,6 @@ h1, h2, h3, p, ul, figure {
   text-wrap: pretty;
 }
 .about-text em { color: var(--gold-light); }
-.about-extra { margin-top: 36px; max-width: 60ch; color: var(--sand); font-size: 17px; line-height: 1.7; }
 
 /* ---------- projects ---------- */
 .projects { padding: 40px 0 150px; }
@@ -348,7 +348,7 @@ h1, h2, h3, p, ul, figure {
   text-transform: uppercase;
   color: var(--gray-warm);
 }
-.status { color: var(--gold); }
+.status { color: var(--gold-light); }
 .status::before { content: '● '; }
 .project-title {
   font-family: var(--font-display);
@@ -360,7 +360,7 @@ h1, h2, h3, p, ul, figure {
 .project-context { color: var(--sand); margin-bottom: 22px; }
 .project-features { color: var(--sand); padding-left: 18px; margin-bottom: 28px; }
 .project-copy .mono-stack { margin-bottom: 30px; }
-.project-link { font-weight: 600; font-size: 15px; }
+.project-link { font-weight: 600; font-size: 15px; color: var(--gold-light); }
 
 /* ---------- case study (expands in place under the card) ---------- */
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
@@ -501,8 +501,8 @@ h1, h2, h3, p, ul, figure {
 .service-row p { flex: 1 1 240px; color: var(--ink-soft); }
 .service-extra { border-bottom: 1px solid var(--divider); }
 .service-extra h3 { font-style: italic; font-weight: 500; }
-.service-extra a { color: var(--gold-deep); font-weight: 600; white-space: nowrap; }
-.services .mono-stack { margin-top: 32px; color: var(--gold-deep); }
+.service-extra a { color: var(--gold-ink); font-weight: 600; white-space: nowrap; }
+.services .mono-stack { margin-top: 32px; color: var(--gold-ink); }
 
 /* ---------- contact ---------- */
 .contact { padding: 170px 0 48px; }
@@ -514,7 +514,6 @@ h1, h2, h3, p, ul, figure {
   line-height: 0.98;
   text-wrap: balance;
 }
-.contact-lead { margin-top: 28px; font-size: 20px; color: var(--sand); }
 .contact .button-row { margin-top: 48px; }
 .contact-emblem {
   position: absolute;
@@ -746,6 +745,7 @@ h1, h2, h3, p, ul, figure {
 .cv-text { color: var(--sand); max-width: 460px; }
 .cv-pending { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 button.btn { font-family: inherit; background: none; cursor: pointer; }
+button.btn-solid { background: var(--gold); border: 0; }
 /* not available yet: muted, no sweep, no pointer */
 .btn:disabled {
   cursor: default;
@@ -802,3 +802,111 @@ button.btn { font-family: inherit; background: none; cursor: pointer; }
 
 /* The nav bar has no box-shadow on purpose: a blurred shadow is cut off in a straight line where its blur
    ends, leaving a faint rectangle about 44px below the bar. The brass edge already separates it from the page. */
+
+/* ---------- contact dialog (message form) ---------- */
+.contact-dialog {
+  width: min(92vw, 520px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(184, 138, 59, 0.45);
+  border-radius: 10px;
+  background: var(--carbon);
+  color: var(--white-warm);
+  overflow: auto;
+}
+.contact-dialog[open] { animation: cd-in 0.45s var(--ease); }
+.contact-dialog::backdrop { background: rgba(21, 19, 15, 0.78); }
+.contact-dialog[open]::backdrop { animation: cd-fade 0.35s var(--ease); }
+@keyframes cd-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes cd-fade { from { opacity: 0; } }
+.cd-card { position: relative; padding: 38px 34px 32px; }
+.cd-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 26px;
+}
+.cd-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--gray-warm);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.cd-close:hover { color: var(--white-warm); }
+.cd-close:focus-visible, .cd-copy:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.cd-form { display: grid; gap: 18px; }
+.cd-field { display: grid; gap: 7px; }
+.cd-field span { font-size: 14px; color: var(--sand); }
+.cd-field input, .cd-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS from zooming the page on focus */
+  color: var(--white-warm);
+  background: var(--carbon-deep);
+  border: 1px solid rgba(184, 138, 59, 0.35);
+  border-radius: 6px;
+  transition: border-color 0.25s;
+}
+.cd-field textarea { resize: vertical; min-height: 130px; line-height: 1.5; }
+.cd-field input:hover, .cd-field textarea:hover { border-color: rgba(184, 138, 59, 0.6); }
+.cd-field input:focus-visible, .cd-field textarea:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: var(--gold-light); }
+.cd-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cd-error { color: #e8a58f; font-size: 15px; line-height: 1.5; }
+.cd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 6px; }
+.cd-actions .btn:disabled { opacity: 0.6; cursor: progress; color: var(--carbon-deep); border-color: transparent; }
+.cd-copy {
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--gold-light);
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cd-sent { display: grid; gap: 24px; justify-items: start; }
+.cd-sent p { color: var(--sand); font-size: 18px; line-height: 1.55; }
+@media (max-width: 767px) {
+  .cd-card { padding: 34px 22px 26px; }
+  .cd-title { font-size: 34px; }
+}
+
+/* ---------- privacy notice + form note ---------- */
+.cd-note { color: var(--gray-warm); font-size: 14px; line-height: 1.5; margin-top: -4px; }
+.cd-note .cd-copy { min-height: 0; font-size: 14px; }
+.privacy-dialog { width: min(92vw, 620px); }
+.pd-body { display: grid; gap: 22px; }
+.pd-body h3 { font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--white-warm); margin-bottom: 6px; }
+.pd-body p { color: var(--sand); font-size: 15.5px; line-height: 1.65; }
+.pd-body .pd-updated { color: var(--gray-warm); font-size: 13.5px; }
+.footer-privacy { padding: 0; font: inherit; color: var(--sand); background-color: transparent; border: 0; cursor: pointer; }
+
+/* ---------- skip link ---------- */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--carbon-deep);
+  background: var(--gold);
+  border-radius: 6px;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); outline: 2px solid var(--white-warm); outline-offset: 2px; }
+#contenido:focus { outline: none; }
