@@ -45,13 +45,11 @@ public/assets/
 
 ## Deploying
 
-Not deployed yet. When it's time:
+Live at https://j0smedina.github.io/. Every push to `main` deploys automatically
+(Pages source: **GitHub Actions**). To redeploy without a new commit:
+Actions → **Deploy to GitHub Pages** → Run workflow.
 
-1. Settings → Pages → Source: **GitHub Actions**.
-2. Actions → **Deploy to GitHub Pages** → Run workflow.
-
-To publish at `j0smedina.github.io`, rename the repo to `j0smedina.github.io`.
-The build uses relative paths, so it works under either name.
+The build uses relative paths, so it works under any repo name.
 
 ## Design
 
