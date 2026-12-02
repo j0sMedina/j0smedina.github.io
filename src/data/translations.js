@@ -6,7 +6,7 @@ export const translations = {
     skip: 'Saltar al contenido',
     hero: {
       role: 'Desarrollador Web Full Stack Junior',
-      lead: 'Construyo sistemas web a la medida, claros y listos para que la gente los use desde el primer día.',
+      lead: 'Construyo sistemas web a la medida, claros y listos para que las personas los usen desde el primer día.',
       primary: 'Ver proyectos',
       secondary: 'Contactar',
       emblemAlt: 'Emblema de J0sMedina',
